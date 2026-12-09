@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VisionHub • CEFET-MG & Olimpíadas</title>
+  <title>VisionHub</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -109,25 +109,12 @@
         <span class="font-extrabold text-xl tracking-tight">vision<span class="text-brand">hub</span></span>
       </div>
 
-      <!-- 3 Abas Principais -->
-      <nav class="flex items-center app-subtle p-1 rounded-2xl border app-border">
-        <button onclick="switchMainTab('estudos')" id="tab-estudos" class="px-3.5 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-brand text-white shadow-sm">
-          1. Estudos
-        </button>
-        <button onclick="switchMainTab('carrinho')" id="tab-carrinho" class="px-3.5 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-muted transition-all">
-          2. Carrinho
-        </button>
-        <button onclick="switchMainTab('investimentos')" id="tab-investimentos" class="px-3.5 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-muted transition-all">
-          3. Investimentos
-        </button>
-      </nav>
-
       <!-- Modo Claro / Escuro + Tag -->
       <div class="flex items-center gap-2.5">
         <button onclick="toggleTheme()" id="theme-toggle" class="p-2.5 rounded-xl app-subtle border app-border text-muted hover:text-brand transition-colors" title="Alternar modo claro/escuro">
           <i data-lucide="moon" id="theme-icon" class="w-4 h-4"></i>
         </button>
-        <div class="hidden md:flex items-center gap-2 text-xs font-semibold text-muted app-subtle px-3 py-1.5 rounded-full border app-border">
+        <div class="flex items-center gap-2 text-xs font-semibold text-muted app-subtle px-3 py-1.5 rounded-full border app-border">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
           CEFET-MG
         </div>
@@ -138,7 +125,7 @@
   <!-- Conteúdo Principal -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
 
-    <!-- ==================== ABA 1: ESTUDOS ==================== -->
+    <!-- ==================== SEÇÃO: ESTUDOS ==================== -->
     <section id="view-estudos" class="space-y-6">
       
       <!-- Barra de Busca + Sub-abas -->
@@ -197,7 +184,7 @@
               <i data-lucide="clipboard-paste" class="w-5 h-5"></i>
             </div>
             <div>
-              <p class="font-bold text-sm">Atualizar Boletim</p>
+              <p class="font-bold text-sm">Importar Boletim</p>
               <p class="text-xs text-muted">Colar do SIGAA</p>
             </div>
           </button>
@@ -213,7 +200,7 @@
           </a>
         </div>
 
-        <!-- Grid Principal: Boletim (Esquerda) + Datas de Entrega (Direita) -->
+        <!-- Grid Principal: Boletim (Esquerda) + Datas de Entrega & Notícias da Turma (Direita) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           
           <!-- BOLETIM 4 BIMESTRES (7 colunas) -->
@@ -222,16 +209,30 @@
               <div>
                 <h2 class="text-lg font-extrabold flex items-center gap-2">
                   Boletim Bimestral
-                  <span id="boletim-count" class="text-xs font-bold bg-brand-light text-brand px-2.5 py-0.5 rounded-full">15 matérias</span>
+                  <span id="boletim-count" class="text-xs font-bold bg-brand-light text-brand px-2.5 py-0.5 rounded-full">0 matérias</span>
                 </h2>
                 <p class="text-xs text-muted mt-0.5">4 Bimestres • Meta anual: 60,0 pts (clique nas notas para editar)</p>
               </div>
-              <button onclick="openImportModal()" class="bg-brand text-white text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition-colors">
-                <i data-lucide="upload" class="w-3.5 h-3.5"></i> Colar do SIGAA
-              </button>
+              <div class="flex items-center gap-2 flex-wrap">
+                <button onclick="cycleBoletimSort()" id="btn-sort-boletim" class="hidden app-subtle border app-border hover-brand-border text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 transition-colors" title="Alternar ordenação das matérias">
+                  <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-brand"></i>
+                  <span id="sort-boletim-label">Boletim</span>
+                </button>
+                <button onclick="clearBoletim()" id="btn-clear-boletim" class="hidden app-subtle hover:text-red-500 text-muted text-xs font-bold px-3 py-2 rounded-xl transition-colors" title="Limpar notas">
+                  Limpar
+                </button>
+                <button onclick="openImportModal()" class="bg-brand text-white text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition-colors">
+                  <i data-lucide="upload" class="w-3.5 h-3.5"></i> Colar do SIGAA
+                </button>
+              </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-3 mb-5">
+            <!-- Resumo com Média Geral -->
+            <div class="grid grid-cols-3 gap-3 mb-5">
+              <div class="app-subtle p-3.5 rounded-2xl border app-border">
+                <p class="text-xs text-muted font-medium">Média Geral</p>
+                <p id="stat-media" class="text-xl font-extrabold text-brand mt-0.5">0,0</p>
+              </div>
               <div class="app-subtle p-3.5 rounded-2xl border app-border">
                 <p class="text-xs text-muted font-medium">Abaixo de 60 pts</p>
                 <p id="stat-atencao" class="text-xl font-extrabold text-amber-500 mt-0.5">0</p>
@@ -262,7 +263,7 @@
             </div>
           </div>
 
-          <!-- COLUNA DIREITA: DATAS DE ENTREGA (5 colunas) -->
+          <!-- COLUNA DIREITA: DATAS DE ENTREGA + NOTÍCIAS DA TURMA (5 colunas) -->
           <div class="lg:col-span-5 space-y-6">
             
             <!-- LISTA DE DATAS DE ENTREGA -->
@@ -278,59 +279,40 @@
                 <span id="todo-counter" class="text-xs font-bold bg-brand-light text-brand px-2.5 py-1 rounded-full shrink-0">0 pendentes</span>
               </div>
 
-              <!-- Formulário para Adicionar -->
-              <form onsubmit="addTask(event)" class="app-subtle p-3 rounded-2xl border app-border space-y-2.5 mb-4">
-                <div class="grid grid-cols-2 gap-2">
-                  <div>
-                    <label class="block text-[10px] font-bold text-muted mb-1">O que é?</label>
-                    <select id="item-type" class="w-full px-2.5 py-1.5 rounded-xl text-xs font-semibold custom-input">
-                      <option value="Trabalho">Trabalho</option>
-                      <option value="Prova">Prova</option>
-                      <option value="Entrega">Entrega</option>
-                      <option value="Olimpíada">Olimpíada</option>
-                      <option value="Outro">Outro</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label class="block text-[10px] font-bold text-muted mb-1">Matéria</label>
-                    <select id="todo-subject" class="w-full px-2.5 py-1.5 rounded-xl text-xs font-semibold custom-input truncate">
-                      <!-- Preenchido via JS -->
-                    </select>
-                  </div>
-                </div>
-
-                <input type="text" id="todo-title" required placeholder="Nome do trabalho ou descrição..." class="w-full px-3.5 py-2 rounded-xl text-sm bg-transparent border app-border focus:outline-none focus:border-blue-500" />
-                
-                <div class="flex gap-2">
-                  <input type="date" id="todo-date" required class="flex-1 px-3 py-1.5 rounded-xl text-xs custom-input" title="Data de entrega" />
-                  <button type="submit" class="bg-brand text-white font-bold px-4 py-1.5 rounded-xl text-xs flex items-center justify-center transition-colors">
-                    + Adicionar
-                  </button>
-                </div>
-              </form>
+              <!-- Apenas o botão na parte principal para abrir o pop-up -->
+              <button onclick="openTaskModal()" class="w-full bg-brand text-white font-bold text-xs py-3 px-4 rounded-2xl flex items-center justify-center gap-2 transition-colors mb-4 shadow-sm">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                Adicionar Tarefa ou Prazo
+              </button>
 
               <div id="todo-list" class="space-y-2.5 max-h-80 overflow-y-auto pr-1">
                 <!-- Preenchido via JS -->
               </div>
             </div>
 
-            <!-- NOTÍCIAS REAIS DO CEFET-MG -->
+            <!-- NOTÍCIAS DA TURMA (APENAS ADMINS POSTAM + ANEXOS) -->
             <div class="app-card p-6">
-              <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center justify-between gap-2 mb-4">
                 <div>
                   <h2 class="text-lg font-extrabold flex items-center gap-2">
-                    <i data-lucide="newspaper" class="w-5 h-5 text-brand"></i>
-                    Notícias CEFET-MG
+                    <i data-lucide="megaphone" class="w-5 h-5 text-brand"></i>
+                    Notícias da Turma
                   </h2>
-                  <p class="text-[11px] text-muted">Atualizações recentes de cefetmg.br</p>
+                  <p id="class-news-subtitle" class="text-[11px] text-muted">Avisos e arquivos enviados pelos Admins</p>
                 </div>
-                <button onclick="fetchCefetNews()" class="p-2 rounded-xl app-subtle text-brand transition-colors" title="Atualizar notícias">
-                  <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-                </button>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="openClassNewsModal()" id="btn-new-class-news" class="hidden bg-brand text-white text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1 transition-colors" title="Publicar notícia da turma">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i> Postar
+                  </button>
+                  <button onclick="toggleAdminMode()" id="btn-admin-toggle" class="app-subtle border app-border hover-brand-border text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 transition-colors" title="Modo Admin">
+                    <i data-lucide="shield" id="admin-icon" class="w-3.5 h-3.5 text-muted"></i>
+                    <span id="admin-label">Admin</span>
+                  </button>
+                </div>
               </div>
 
-              <div id="news-container" class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
-                <p class="text-xs text-muted animate-pulse">Buscando notícias oficiais do CEFET-MG...</p>
+              <div id="class-news-container" class="space-y-3 max-h-80 overflow-y-auto pr-1">
+                <!-- Preenchido via JS -->
               </div>
             </div>
 
@@ -357,31 +339,96 @@
 
     </section>
 
-    <!-- ==================== ABA 2: CARRINHO ==================== -->
-    <section id="view-carrinho" class="hidden">
-      <div class="app-card p-10 text-center max-w-lg mx-auto my-10">
-        <div class="w-14 h-14 rounded-2xl bg-brand-light text-brand flex items-center justify-center mx-auto mb-4">
-          <i data-lucide="shopping-bag" class="w-7 h-7"></i>
-        </div>
-        <h2 class="text-xl font-extrabold mb-2">Aba 2: Carrinho & Comparador</h2>
-        <p class="text-sm text-muted mb-6">Espaço reservado para a próxima etapa: busca de produtos em lojas virtuais e monitoramento de preços.</p>
-        <button onclick="switchMainTab('estudos')" class="bg-brand text-white font-bold text-sm px-5 py-2.5 rounded-2xl">Voltar para Estudos</button>
-      </div>
-    </section>
-
-    <!-- ==================== ABA 3: INVESTIMENTOS ==================== -->
-    <section id="view-investimentos" class="hidden">
-      <div class="app-card p-10 text-center max-w-lg mx-auto my-10">
-        <div class="w-14 h-14 rounded-2xl bg-brand-light text-brand flex items-center justify-center mx-auto mb-4">
-          <i data-lucide="trending-up" class="w-7 h-7"></i>
-        </div>
-        <h2 class="text-xl font-extrabold mb-2">Aba 3: Investimentos</h2>
-        <p class="text-sm text-muted mb-6">Espaço reservado para busca de cotações reais (ações, FIIs, Tesouro) e acompanhamento de ativos.</p>
-        <button onclick="switchMainTab('estudos')" class="bg-brand text-white font-bold text-sm px-5 py-2.5 rounded-2xl">Voltar para Estudos</button>
-      </div>
-    </section>
-
   </main>
+
+  <!-- POP-UP (MODAL): PUBLICAR NOTÍCIA DA TURMA (ADMIN) -->
+  <div id="modal-class-news" class="fixed inset-0 bg-black/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
+    <div class="app-card max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h3 class="text-lg font-extrabold">Nova Notícia da Turma</h3>
+          <p class="text-xs text-muted">Apenas Admins podem publicar avisos e anexar arquivos.</p>
+        </div>
+        <button onclick="closeClassNewsModal()" class="p-1.5 rounded-xl app-subtle text-muted hover:text-brand">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="saveClassNews(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-muted mb-1">Título do Aviso *</label>
+          <input type="text" id="class-news-title" required placeholder="Ex: Gabarito da lista de ALP / Mudança de sala" class="w-full px-3.5 py-2.5 custom-input rounded-xl text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-muted mb-1">Mensagem / Detalhes *</label>
+          <textarea id="class-news-body" rows="3" required placeholder="Escreva o aviso para a turma..." class="w-full px-3.5 py-2.5 custom-input rounded-xl text-sm"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-muted mb-1">Anexar Arquivos (opcional)</label>
+          <input type="file" id="class-news-files" multiple class="w-full px-3 py-2 custom-input rounded-xl text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-brand file:text-white hover:file:opacity-90" />
+          <p class="text-[10px] text-muted mt-1">Arquivos até ~2 MB cada ficam salvos localmente no navegador.</p>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeClassNewsModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold text-muted app-subtle">Cancelar</button>
+          <button type="submit" class="bg-brand text-white font-bold text-xs px-5 py-2.5 rounded-xl">Publicar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- POP-UP (MODAL): ADICIONAR TAREFA OU PRAZO -->
+  <div id="modal-task" class="fixed inset-0 bg-black/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
+    <div class="app-card max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h3 class="text-lg font-extrabold">Nova Tarefa ou Prazo</h3>
+          <p class="text-xs text-muted">Use <code class="px-1.5 py-0.5 app-subtle rounded font-bold">-</code> após o nome para adicionar descrição.</p>
+        </div>
+        <button onclick="closeTaskModal()" class="p-1.5 rounded-xl app-subtle text-muted hover:text-brand">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="addTaskFromModal(event)" class="space-y-3.5">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-muted mb-1">O que é?</label>
+            <select id="item-type" class="w-full px-3 py-2.5 rounded-xl text-xs font-semibold custom-input">
+              <option value="Trabalho">Trabalho</option>
+              <option value="Atividade">Atividade</option>
+              <option value="Prova">Prova</option>
+              <option value="Olimpíada">Olimpíada</option>
+              <option value="Outro">Outro</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-muted mb-1">Matéria</label>
+            <select id="todo-subject" class="w-full px-3 py-2.5 rounded-xl text-xs font-semibold custom-input truncate">
+              <!-- Preenchido via JS -->
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-muted mb-1">Nome - Descrição *</label>
+          <input type="text" id="todo-title" required placeholder="Ex: Lista de Física - exercícios 1 a 8 do livro" class="w-full px-3.5 py-2.5 rounded-xl text-sm custom-input" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-muted mb-1">Data de Entrega / Prazo *</label>
+          <input type="date" id="todo-date" required class="w-full px-3.5 py-2.5 rounded-xl text-xs custom-input" />
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeTaskModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold text-muted app-subtle">Cancelar</button>
+          <button type="submit" class="bg-brand text-white font-bold text-xs px-5 py-2.5 rounded-xl">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- MODAL: CALENDÁRIO INTERATIVO EDITÁVEL -->
   <div id="modal-calendar" class="fixed inset-0 bg-black/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
@@ -427,12 +474,12 @@
             <form onsubmit="addCalendarEvent(event)" class="space-y-2 mb-4">
               <select id="cal-event-type" class="w-full px-2.5 py-1.5 rounded-xl text-xs font-semibold custom-input">
                 <option value="Trabalho">Trabalho</option>
+                <option value="Atividade">Atividade</option>
                 <option value="Prova">Prova</option>
-                <option value="Entrega">Entrega</option>
                 <option value="Olimpíada">Olimpíada</option>
                 <option value="Outro">Outro</option>
               </select>
-              <input type="text" id="cal-event-title" required placeholder="Título..." class="w-full px-3 py-2 rounded-xl text-xs custom-input bg-white dark:bg-slate-900" />
+              <input type="text" id="cal-event-title" required placeholder="Nome - descrição..." class="w-full px-3 py-2 rounded-xl text-xs custom-input bg-white dark:bg-slate-900" />
               <div class="flex gap-2">
                 <select id="cal-event-subject" class="flex-1 px-2.5 py-2 rounded-xl text-xs font-semibold custom-input truncate">
                   <!-- Preenchido via JS -->
@@ -462,9 +509,9 @@
         </button>
       </div>
       <p class="text-xs text-muted mb-3">
-        Selecione as linhas da tabela de notas no SIGAA e cole abaixo:
+        Entre no SIGAA, selecione a tabela de notas (pode incluir o cabeçalho), copie (<kbd class="px-1.5 py-0.5 app-subtle rounded">Ctrl+C</kbd>) e cole abaixo. Os dados ficam salvos apenas no seu navegador:
       </p>
-      <textarea id="sigaa-paste-input" rows="8" placeholder="Cole aqui as linhas copiadas do SIGAA..." class="w-full p-3.5 custom-input rounded-2xl text-xs font-mono mb-4"></textarea>
+      <textarea id="sigaa-paste-input" rows="8" placeholder="Cole aqui a tabela copiada do SIGAA..." class="w-full p-3.5 custom-input rounded-2xl text-xs font-mono mb-4"></textarea>
       <div class="flex justify-end gap-2">
         <button onclick="closeImportModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold text-muted app-subtle">Cancelar</button>
         <button onclick="parseAndImportSigaa()" class="bg-brand text-white font-bold text-xs px-5 py-2.5 rounded-xl">Processar e Salvar</button>
@@ -541,24 +588,6 @@
     }
 
     // ==================== DADOS INICIAIS ====================
-    const INITIAL_GRADES = [
-      { code: "1CHS.009", name: "GEOGRAFIA - 1ª SÉRIE", b1: 18.0, b2: 23.0, b3: 15.0, b4: 24.0, faltas: 2 },
-      { code: "1CHS.010", name: "HISTÓRIA - 1ª SÉRIE", b1: 11.0, b2: 17.0, b3: 16.0, b4: 25.0, faltas: 4 },
-      { code: "1CHS.011", name: "FILOSOFIA - 1ª SÉRIE", b1: 12.0, b2: 26.0, b3: 13.0, b4: 15.0, faltas: 6 },
-      { code: "1CIE.006", name: "BIOLOGIA - 1ª SÉRIE", b1: 16.0, b2: 27.0, b3: 17.0, b4: 27.0, faltas: 1 },
-      { code: "1CIE.009", name: "FÍSICA - 1ª SÉRIE", b1: 16.0, b2: 23.0, b3: 18.0, b4: 19.0, faltas: 10 },
-      { code: "1DEFISD.005", name: "EDUCAÇÃO FÍSICA - 1ª SÉRIE", b1: 16.0, b2: 20.0, b3: 16.0, b4: 25.0, faltas: 4 },
-      { code: "1EDA.002", name: "ARTES", b1: 17.0, b2: 29.0, b3: 17.0, b4: 29.0, faltas: 6 },
-      { code: "1INF.007", name: "LABORATÓRIO DE FUNDAMENTOS DA INFORMÁTICA", b1: 9.0, b2: 20.0, b3: 17.0, b4: null, faltas: 2 },
-      { code: "1INF.008", name: "ALGORÍTMOS E LÓGICA DE PROGRAMAÇÃO", b1: 19.0, b2: 20.0, b3: 16.0, b4: 30.0, faltas: 2 },
-      { code: "1INF.009", name: "LABORATÓRIO DE ALGORÍTMOS E LÓGICA DE PROGRAMAÇÃO", b1: 17.0, b2: 8.0, b3: null, b4: null, faltas: 0 },
-      { code: "1LIN.002", name: "LÍNGUA ESTRANGEIRA: INGLÊS - 1ª SÉRIE", b1: 18.0, b2: 27.0, b3: 19.0, b4: 16.0, faltas: 4 },
-      { code: "1MAT.004", name: "MATEMÁTICA - 1ª SÉRIE", b1: 17.0, b2: 27.0, b3: 16.0, b4: 20.0, faltas: 2 },
-      { code: "1QUI.001", name: "QUÍMICA - 1ª SÉRIE", b1: 17.0, b2: 25.0, b3: 9.0, b4: 15.0, faltas: 4 },
-      { code: "1TLP1.INT", name: "LÍNGUA PORTUGUESA - 1ª SÉRIE", b1: 18.0, b2: 27.0, b3: 18.0, b4: 22.0, faltas: 4 },
-      { code: "1INF.016", name: "LABORATÓRIO DE PROGRAMAÇÃO PARA WEB", b1: 18.0, b2: 25.0, b3: 11.0, b4: 19.0, faltas: 2 }
-    ];
-
     const INITIAL_OLIMPIADAS = [
       {
         id: 1,
@@ -586,40 +615,83 @@
       }
     ];
 
+    const ADMIN_PASSCODE = 'cefet2026';
+
     function getRelativeDateStr(offsetDays) {
       const d = new Date();
       d.setDate(d.getDate() + offsetDays);
       return d.toISOString().split('T')[0];
     }
 
-    let grades = JSON.parse(localStorage.getItem('visionhub_grades_v5')) || INITIAL_GRADES;
-    let tasks = JSON.parse(localStorage.getItem('visionhub_tasks_v5')) || [
-      { id: 1, type: "Trabalho", title: "Finalizar projeto de Programação para Web", subject: "LABORATÓRIO DE PROGRAMAÇÃO PARA WEB", date: getRelativeDateStr(3), done: false },
-      { id: 2, type: "Prova", title: "Avaliação bimestral de Física", subject: "FÍSICA - 1ª SÉRIE", date: getRelativeDateStr(6), done: false },
-      { id: 3, type: "Olimpíada", title: "Primeira fase da OBI", subject: "ALGORÍTMOS E LÓGICA DE PROGRAMAÇÃO", date: getRelativeDateStr(10), done: false }
-    ];
-    let olimpiadas = JSON.parse(localStorage.getItem('visionhub_olimpiadas_v5')) || INITIAL_OLIMPIADAS;
+    function hasCheckbox(type) {
+      return type === 'Trabalho' || type === 'Atividade';
+    }
+
+    function cleanSubjectSerie(name) {
+      return name.replace(/\s*-\s*\d+[°º]?\s*S[ÉE]RIE$/i, '').trim();
+    }
+
+    function getSubjectCategory(name, code = '') {
+      const normalized = `${code} ${cleanSubjectSerie(name)}`
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toUpperCase();
+      if (
+        /\bALP\b/.test(normalized) ||
+        /\bLABORATORIO\b/.test(normalized) ||
+        /\bALGORITMOS\s+E\s+LOGICA\s+DE\s+PROGRAMACAO\b/.test(normalized)
+      ) {
+        return 'Técnico';
+      }
+      return 'Formação Geral';
+    }
+
+    function getGradeTotal(g) {
+      return (g.b1 || 0) + (g.b2 || 0) + (g.b3 || 0) + (g.b4 || 0);
+    }
+
+    function parseNameAndDescription(rawText) {
+      const dashIndex = rawText.indexOf('-');
+      if (dashIndex === -1) {
+        return { title: rawText.trim(), description: '' };
+      }
+      return {
+        title: rawText.slice(0, dashIndex).trim(),
+        description: rawText.slice(dashIndex + 1).trim()
+      };
+    }
+
+    const SORT_MODES = ['boletim', 'az', 'notas_asc', 'notas_desc'];
+    const SORT_LABELS = {
+      boletim: 'Boletim',
+      az: 'A-Z',
+      notas_asc: 'Notas ↑',
+      notas_desc: 'Notas ↓'
+    };
+
+    let boletimSortMode = localStorage.getItem('visionhub_boletim_sort_v2') || 'boletim';
+    if (!SORT_LABELS[boletimSortMode]) boletimSortMode = 'boletim';
+
+    let isAdminLoggedIn = sessionStorage.getItem('visionhub_admin_auth_v1') === 'true';
+    let grades = JSON.parse(localStorage.getItem('visionhub_public_grades_v1')) || [];
+    let tasks = JSON.parse(localStorage.getItem('visionhub_public_tasks_v2')) || [];
+    let olimpiadas = JSON.parse(localStorage.getItem('visionhub_public_olimpiadas_v1')) || INITIAL_OLIMPIADAS;
+    let classNews = JSON.parse(localStorage.getItem('visionhub_class_news_v1')) || [];
 
     function saveData() {
-      localStorage.setItem('visionhub_grades_v5', JSON.stringify(grades));
-      localStorage.setItem('visionhub_tasks_v5', JSON.stringify(tasks));
-      localStorage.setItem('visionhub_olimpiadas_v5', JSON.stringify(olimpiadas));
-      document.getElementById('calendar-badge').textContent = tasks.filter(t => (t.type !== 'Trabalho' || !t.done) && t.date).length;
+      localStorage.setItem('visionhub_public_grades_v1', JSON.stringify(grades));
+      localStorage.setItem('visionhub_public_tasks_v2', JSON.stringify(tasks));
+      localStorage.setItem('visionhub_public_olimpiadas_v1', JSON.stringify(olimpiadas));
+      localStorage.setItem('visionhub_boletim_sort_v2', boletimSortMode);
+      try {
+        localStorage.setItem('visionhub_class_news_v1', JSON.stringify(classNews));
+      } catch (err) {
+        alert('O tamanho dos anexos excedeu o limite de armazenamento local do navegador.');
+      }
+      document.getElementById('calendar-badge').textContent = tasks.filter(t => (!hasCheckbox(t.type) || !t.done) && t.date).length;
     }
 
     // ==================== NAVEGAÇÃO ====================
-    function switchMainTab(tab) {
-      ['estudos', 'carrinho', 'investimentos'].forEach(t => {
-        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
-        const btn = document.getElementById(`tab-${t}`);
-        if (t === tab) {
-          btn.className = "px-3.5 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-brand text-white shadow-sm";
-        } else {
-          btn.className = "px-3.5 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-muted transition-all";
-        }
-      });
-    }
-
     function switchSubTab(sub) {
       document.getElementById('subview-cefet').classList.toggle('hidden', sub !== 'cefet');
       document.getElementById('subview-olimpiadas').classList.toggle('hidden', sub !== 'olimpiadas');
@@ -644,67 +716,203 @@
     }
 
     // ==================== BOLETIM ====================
+    function compareGradeEntries(a, b) {
+      const nameA = cleanSubjectSerie(a.grade.name);
+      const nameB = cleanSubjectSerie(b.grade.name);
+      if (boletimSortMode === 'notas_asc') {
+        const diff = getGradeTotal(b.grade) - getGradeTotal(a.grade);
+        return diff !== 0 ? diff : nameA.localeCompare(nameB, 'pt-BR', { sensitivity: 'base' });
+      }
+      if (boletimSortMode === 'notas_desc') {
+        const diff = getGradeTotal(a.grade) - getGradeTotal(b.grade);
+        return diff !== 0 ? diff : nameA.localeCompare(nameB, 'pt-BR', { sensitivity: 'base' });
+      }
+      if (boletimSortMode === 'az') {
+        return nameA.localeCompare(nameB, 'pt-BR', { sensitivity: 'base' });
+      }
+      return a.originalIdx - b.originalIdx;
+    }
+
+    function cycleBoletimSort() {
+      const nextIdx = (SORT_MODES.indexOf(boletimSortMode) + 1) % SORT_MODES.length;
+      boletimSortMode = SORT_MODES[nextIdx];
+      saveData();
+      renderBoletim();
+    }
+
+    function buildSubjectOptionsHtml() {
+      const tecnico = [];
+      const formacaoGeral = [];
+
+      grades.forEach(g => {
+        const cleanName = cleanSubjectSerie(g.name);
+        if (!cleanName) return;
+        const category = getSubjectCategory(cleanName, g.code);
+        if (category === 'Técnico') {
+          if (!tecnico.includes(cleanName)) tecnico.push(cleanName);
+        } else {
+          if (!formacaoGeral.includes(cleanName)) formacaoGeral.push(cleanName);
+        }
+      });
+
+      const sortAlpha = (a, b) => a.localeCompare(b, 'pt-BR', { sensitivity: 'base' });
+      tecnico.sort(sortAlpha);
+      formacaoGeral.sort(sortAlpha);
+
+      let html = '<option value="Geral">Geral</option>';
+      if (tecnico.length > 0) {
+        html += `<optgroup label="Técnico">${tecnico.map(name => `<option value="${name}">${name}</option>`).join('')}</optgroup>`;
+      }
+      if (formacaoGeral.length > 0) {
+        html += `<optgroup label="Formação Geral">${formacaoGeral.map(name => `<option value="${name}">${name}</option>`).join('')}</optgroup>`;
+      }
+      return html;
+    }
+
+    function renderGradeRow(g, originalIdx) {
+      const cleanName = cleanSubjectSerie(g.name);
+      const sum = getGradeTotal(g);
+      const faltas = g.faltas || 0;
+      const formatNote = (val) => val === null || val === undefined ? '-' : val.toFixed(1).replace('.', ',');
+      const badgeColor = sum >= 60 
+        ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' 
+        : 'bg-amber-500/15 text-amber-600 dark:text-amber-400';
+
+      return `
+        <tr class="hover:bg-blue-500/5 transition-colors">
+          <td class="py-3 pr-2">
+            <span class="text-[10px] font-bold text-muted block">${g.code}</span>
+            <span class="font-bold text-xs leading-tight block">${cleanName}</span>
+          </td>
+          ${['b1', 'b2', 'b3', 'b4'].map(b => `
+            <td class="py-3 text-center">
+              <button onclick="editGrade(${originalIdx}, '${b}')" class="px-2 py-1 rounded-lg hover:bg-blue-500/15 hover:text-blue-500 font-semibold text-xs transition-colors">
+                ${formatNote(g[b])}
+              </button>
+            </td>
+          `).join('')}
+          <td class="py-3 text-center">
+            <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${badgeColor}">
+              ${sum.toFixed(1).replace('.', ',')}
+            </span>
+          </td>
+          <td class="py-3 text-center">
+            <button onclick="editGrade(${originalIdx}, 'faltas')" class="text-xs font-semibold text-muted hover:text-blue-500">
+              ${faltas}
+            </button>
+          </td>
+        </tr>
+      `;
+    }
+
     function renderBoletim() {
       const tbody = document.getElementById('boletim-tbody');
       const subjectSelect = document.getElementById('todo-subject');
       const calSubjectSelect = document.getElementById('cal-event-subject');
+      const clearBtn = document.getElementById('btn-clear-boletim');
+      const sortBtn = document.getElementById('btn-sort-boletim');
+      const sortLabel = document.getElementById('sort-boletim-label');
+
+      sortLabel.textContent = SORT_LABELS[boletimSortMode] || 'Boletim';
       tbody.innerHTML = '';
-      
-      const optionsHtml = '<option value="Geral">Geral</option>' + 
-        grades.map(g => `<option value="${g.name}">${g.name}</option>`).join('');
+
+      const optionsHtml = buildSubjectOptionsHtml();
       subjectSelect.innerHTML = optionsHtml;
       calSubjectSelect.innerHTML = optionsHtml;
 
-      let atencao = 0;
-      let totalFaltas = 0;
+      document.getElementById('boletim-count').textContent = `${grades.length} matéria${grades.length === 1 ? '' : 's'}`;
 
-      grades.forEach((g, idx) => {
-        const sum = (g.b1 || 0) + (g.b2 || 0) + (g.b3 || 0) + (g.b4 || 0);
-        const faltas = g.faltas || 0;
-        totalFaltas += faltas;
-        if (sum < 60) atencao++;
-
-        const formatNote = (val) => val === null || val === undefined ? '-' : val.toFixed(1).replace('.', ',');
-        const badgeColor = sum >= 60 
-          ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' 
-          : 'bg-amber-500/15 text-amber-600 dark:text-amber-400';
-
-        tbody.innerHTML += `
-          <tr class="hover:bg-blue-500/5 transition-colors">
-            <td class="py-3 pr-2">
-              <span class="text-[10px] font-bold text-muted block">${g.code}</span>
-              <span class="font-bold text-xs leading-tight block">${g.name}</span>
-            </td>
-            ${['b1', 'b2', 'b3', 'b4'].map(b => `
-              <td class="py-3 text-center">
-                <button onclick="editGrade(${idx}, '${b}')" class="px-2 py-1 rounded-lg hover:bg-blue-500/15 hover:text-blue-500 font-semibold text-xs transition-colors">
-                  ${formatNote(g[b])}
+      if (grades.length === 0) {
+        clearBtn.classList.add('hidden');
+        sortBtn.classList.add('hidden');
+        document.getElementById('stat-media').textContent = '0,0';
+        document.getElementById('stat-atencao').textContent = '0';
+        document.getElementById('stat-faltas').textContent = '0';
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-10 text-center">
+              <div class="max-w-xs mx-auto space-y-3">
+                <div class="w-11 h-11 rounded-2xl bg-brand-light text-brand flex items-center justify-center mx-auto">
+                  <i data-lucide="clipboard-paste" class="w-5 h-5"></i>
+                </div>
+                <p class="text-xs font-bold">Nenhuma nota cadastrada ainda</p>
+                <p class="text-[11px] text-muted">Copie a tabela de notas do seu SIGAA e clique no botão abaixo para preencher automaticamente.</p>
+                <button onclick="openImportModal()" class="bg-brand text-white text-xs font-bold px-4 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors">
+                  <i data-lucide="upload" class="w-3.5 h-3.5"></i> Importar minhas notas do SIGAA
                 </button>
-              </td>
-            `).join('')}
-            <td class="py-3 text-center">
-              <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${badgeColor}">
-                ${sum.toFixed(1).replace('.', ',')}
-              </span>
-            </td>
-            <td class="py-3 text-center">
-              <button onclick="editGrade(${idx}, 'faltas')" class="text-xs font-semibold text-muted hover:text-blue-500">
-                ${faltas}
-              </button>
+              </div>
             </td>
           </tr>
         `;
+        lucide.createIcons();
+        return;
+      }
+
+      clearBtn.classList.remove('hidden');
+      sortBtn.classList.remove('hidden');
+
+      let atencao = 0;
+      let totalFaltas = 0;
+      let somaDasNotas = 0;
+
+      grades.forEach(g => {
+        const sum = getGradeTotal(g);
+        somaDasNotas += sum;
+        totalFaltas += (g.faltas || 0);
+        if (sum < 60) atencao++;
       });
 
-      document.getElementById('boletim-count').textContent = `${grades.length} matérias`;
+      const sortedEntries = grades
+        .map((g, originalIdx) => ({
+          grade: g,
+          originalIdx,
+          category: getSubjectCategory(g.name, g.code)
+        }))
+        .sort(compareGradeEntries);
+
+      if (boletimSortMode === 'boletim') {
+        sortedEntries.forEach(({ grade: g, originalIdx }) => {
+          tbody.innerHTML += renderGradeRow(g, originalIdx);
+        });
+      } else {
+        ['Técnico', 'Formação Geral'].forEach(categoryName => {
+          const groupItems = sortedEntries.filter(item => item.category === categoryName);
+          if (groupItems.length === 0) return;
+
+          tbody.innerHTML += `
+            <tr class="app-subtle">
+              <td colspan="7" class="py-2 px-2 text-[11px] font-extrabold uppercase tracking-wider text-brand">
+                ${categoryName}
+              </td>
+            </tr>
+          `;
+
+          groupItems.forEach(({ grade: g, originalIdx }) => {
+            tbody.innerHTML += renderGradeRow(g, originalIdx);
+          });
+        });
+      }
+
+      const mediaGeral = grades.length > 0 ? (somaDasNotas / grades.length) : 0;
+      document.getElementById('stat-media').textContent = mediaGeral.toFixed(1).replace('.', ',');
       document.getElementById('stat-atencao').textContent = atencao;
       document.getElementById('stat-faltas').textContent = totalFaltas;
+      lucide.createIcons();
+    }
+
+    function clearBoletim() {
+      if (confirm('Deseja limpar todas as notas cadastradas neste navegador?')) {
+        grades = [];
+        saveData();
+        renderBoletim();
+      }
     }
 
     function editGrade(index, field) {
+      const cleanName = cleanSubjectSerie(grades[index].name);
       const label = field === 'faltas' ? 'número de faltas' : `nota do ${field.replace('b', '')}º Bimestre`;
       const current = grades[index][field] ?? '';
-      const input = prompt(`Editar ${label} em ${grades[index].name} (deixe vazio para "-"):`, current);
+      const input = prompt(`Editar ${label} em ${cleanName} (deixe vazio para "-"):`, current);
       if (input === null) return;
       if (input.trim() === '' || input.trim() === '-') {
         grades[index][field] = field === 'faltas' ? 0 : null;
@@ -735,12 +943,18 @@
       const parsedList = [];
 
       lines.forEach(line => {
+        const upperLine = line.toUpperCase();
+        if (upperLine.startsWith('COMPONENTE CURRICULAR') || upperLine.includes('1O. BIMESTRE')) {
+          return;
+        }
+
         const parts = line.split(/\t+|\s{2,}/);
         if (parts.length >= 5) {
           const titlePart = parts[0];
           const dashIdx = titlePart.indexOf(' - ');
           const code = dashIdx > -1 ? titlePart.slice(0, dashIdx).trim() : 'DISC';
-          const name = dashIdx > -1 ? titlePart.slice(dashIdx + 3).trim() : titlePart.trim();
+          const rawName = dashIdx > -1 ? titlePart.slice(dashIdx + 3).trim() : titlePart.trim();
+          const name = cleanSubjectSerie(rawName);
 
           const parseNum = (str) => {
             if (!str || str === '-' || str === '--') return null;
@@ -765,11 +979,22 @@
         closeImportModal();
         document.getElementById('sigaa-paste-input').value = '';
       } else {
-        alert('Não foi possível identificar as colunas. Copie as linhas inteiras diretamente da tabela do SIGAA.');
+        alert('Não foi possível identificar as matérias. Copie as linhas diretamente da tabela do SIGAA.');
       }
     }
 
-    // ==================== DATAS DE ENTREGA (JANELA DE 14 DIAS) ====================
+    // ==================== POP-UP DE TAREFAS & DATAS DE ENTREGA ====================
+    function openTaskModal() {
+      document.getElementById('modal-task').classList.remove('hidden');
+      document.getElementById('modal-task').classList.add('flex');
+      document.getElementById('todo-title').focus();
+    }
+
+    function closeTaskModal() {
+      document.getElementById('modal-task').classList.add('hidden');
+      document.getElementById('modal-task').classList.remove('flex');
+    }
+
     function getDaysDifference(dateStr) {
       if (!dateStr) return null;
       const today = new Date();
@@ -789,7 +1014,7 @@
         const diff = getDaysDifference(t.date);
         return diff <= 14;
       }).sort((a, b) => {
-        if (a.type === 'Trabalho' && b.type === 'Trabalho') {
+        if (hasCheckbox(a.type) && hasCheckbox(b.type)) {
           if (a.done !== b.done) return a.done ? 1 : -1;
         }
         if (!a.date) return 1;
@@ -797,7 +1022,7 @@
         return a.date.localeCompare(b.date);
       });
 
-      const pendingCount = visibleTasks.filter(t => t.type !== 'Trabalho' || !t.done).length;
+      const pendingCount = visibleTasks.filter(t => !hasCheckbox(t.type) || !t.done).length;
       document.getElementById('todo-counter').textContent = `${pendingCount} pendente${pendingCount === 1 ? '' : 's'}`;
 
       if (visibleTasks.length === 0) {
@@ -822,11 +1047,11 @@
         }
 
         const typeBadge = `<span class="text-[10px] font-bold bg-brand-light text-brand px-2 py-0.5 rounded-md">${t.type}</span>`;
-        const isTrabalho = t.type === 'Trabalho';
+        const showCheckbox = hasCheckbox(t.type);
 
         list.innerHTML += `
-          <div class="group flex items-start justify-between gap-3 p-3.5 rounded-2xl border app-border transition-all ${isTrabalho && t.done ? 'app-subtle opacity-60' : 'hover-brand-border'}">
-            ${isTrabalho ? `
+          <div class="group flex items-start justify-between gap-3 p-3.5 rounded-2xl border app-border transition-all ${showCheckbox && t.done ? 'app-subtle opacity-60' : 'hover-brand-border'}">
+            ${showCheckbox ? `
               <button onclick="toggleTask(${t.id})" class="mt-0.5 text-brand shrink-0" title="Marcar como concluído">
                 <i data-lucide="${t.done ? 'check-square' : 'square'}" class="w-4 h-4"></i>
               </button>
@@ -840,7 +1065,8 @@
                 ${typeBadge}
                 <span class="text-[10px] font-semibold text-muted truncate max-w-[180px]">${t.subject}</span>
               </div>
-              <p class="text-xs font-bold leading-snug ${isTrabalho && t.done ? 'line-through text-muted' : ''}">${t.title}</p>
+              <p class="text-xs font-bold leading-snug ${showCheckbox && t.done ? 'line-through text-muted' : ''}">${t.title}</p>
+              ${t.description ? `<p class="text-[11px] text-muted mt-1 leading-relaxed">${t.description}</p>` : ''}
               <div class="mt-1.5">${dateBadge}</div>
             </div>
             <button onclick="deleteTask(${t.id})" class="text-muted hover:text-red-500 p-1 opacity-70 group-hover:opacity-100 transition-opacity" title="Excluir">
@@ -852,19 +1078,22 @@
       lucide.createIcons();
     }
 
-    function addTask(e) {
+    function addTaskFromModal(e) {
       e.preventDefault();
       const type = document.getElementById('item-type').value;
-      const title = document.getElementById('todo-title').value.trim();
+      const rawTitle = document.getElementById('todo-title').value.trim();
       const subject = document.getElementById('todo-subject').value;
       const date = document.getElementById('todo-date').value;
-      if (!title || !date) return;
+      if (!rawTitle || !date) return;
 
-      tasks.unshift({ id: Date.now(), type, title, subject, date, done: false });
+      const { title, description } = parseNameAndDescription(rawTitle);
+      tasks.unshift({ id: Date.now(), type, title: title || rawTitle, description, subject, date, done: false });
+
       document.getElementById('todo-title').value = '';
       document.getElementById('todo-date').value = '';
       saveData();
       renderTodos();
+      closeTaskModal();
       if (!document.getElementById('modal-calendar').classList.contains('hidden')) {
         renderCalendar();
       }
@@ -963,7 +1192,8 @@
             <div class="app-card p-2.5 rounded-xl flex items-center justify-between gap-2">
               <div class="min-w-0">
                 <span class="text-[9px] font-bold text-brand uppercase block">${t.type}</span>
-                <p class="text-xs font-bold truncate ${t.type === 'Trabalho' && t.done ? 'line-through text-muted' : ''}">${t.title}</p>
+                <p class="text-xs font-bold truncate ${hasCheckbox(t.type) && t.done ? 'line-through text-muted' : ''}">${t.title}</p>
+                ${t.description ? `<p class="text-[10px] text-muted truncate">${t.description}</p>` : ''}
                 <span class="text-[10px] text-muted block truncate">${t.subject}</span>
               </div>
               <button onclick="deleteTask(${t.id})" class="text-muted hover:text-red-500 p-1 shrink-0">
@@ -979,14 +1209,16 @@
     function addCalendarEvent(e) {
       e.preventDefault();
       const type = document.getElementById('cal-event-type').value;
-      const title = document.getElementById('cal-event-title').value.trim();
+      const rawTitle = document.getElementById('cal-event-title').value.trim();
       const subject = document.getElementById('cal-event-subject').value;
-      if (!title || !calSelectedDateStr) return;
+      if (!rawTitle || !calSelectedDateStr) return;
 
+      const { title, description } = parseNameAndDescription(rawTitle);
       tasks.unshift({
         id: Date.now(),
         type,
-        title,
+        title: title || rawTitle,
+        description,
         subject,
         date: calSelectedDateStr,
         done: false
@@ -998,44 +1230,173 @@
       renderTodos();
     }
 
-    // ==================== NOTÍCIAS CEFET-MG ====================
-    async function fetchCefetNews() {
-      const container = document.getElementById('news-container');
-      container.innerHTML = '<p class="text-xs text-muted animate-pulse">Carregando notícias reais de cefetmg.br...</p>';
-      try {
-        const rssUrl = encodeURIComponent('https://news.google.com/rss/search?q=site:cefetmg.br&hl=pt-BR&gl=BR&ceid=BR:pt-419');
-        const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`);
-        const data = await res.json();
-        
-        if (data.status === 'ok' && data.items && data.items.length > 0) {
-          container.innerHTML = '';
-          data.items.slice(0, 6).forEach(item => {
-            const pubDate = new Date(item.pubDate).toLocaleDateString('pt-BR');
-            const cleanTitle = item.title.replace(' - CEFET-MG', '');
-            container.innerHTML += `
-              <a href="${item.link}" target="_blank" class="block p-3 rounded-2xl app-subtle hover-brand-border border border-transparent transition-colors group">
-                <div class="flex items-center justify-between text-[10px] font-bold text-brand mb-1">
-                  <span>CEFET-MG OFICIAL</span>
-                  <span class="text-muted">${pubDate}</span>
-                </div>
-                <p class="text-xs font-bold group-hover:text-blue-500 transition-colors line-clamp-2">${cleanTitle}</p>
-              </a>
-            `;
-          });
-        } else {
-          throw new Error('Sem itens');
+    // ==================== NOTÍCIAS DA TURMA (ADMIN + ANEXOS) ====================
+    function toggleAdminMode() {
+      if (isAdminLoggedIn) {
+        isAdminLoggedIn = false;
+        sessionStorage.removeItem('visionhub_admin_auth_v1');
+        renderClassNews();
+        return;
+      }
+
+      const typed = prompt('Digite a senha de Admin da turma:');
+      if (typed === null) return;
+      if (typed === ADMIN_PASSCODE) {
+        isAdminLoggedIn = true;
+        sessionStorage.setItem('visionhub_admin_auth_v1', 'true');
+        renderClassNews();
+      } else {
+        alert('Senha de Admin incorreta.');
+      }
+    }
+
+    function openClassNewsModal() {
+      if (!isAdminLoggedIn) {
+        alert('Apenas Admins podem postar notícias da turma.');
+        return;
+      }
+      document.getElementById('modal-class-news').classList.remove('hidden');
+      document.getElementById('modal-class-news').classList.add('flex');
+      document.getElementById('class-news-title').focus();
+    }
+
+    function closeClassNewsModal() {
+      document.getElementById('modal-class-news').classList.add('hidden');
+      document.getElementById('modal-class-news').classList.remove('flex');
+    }
+
+    function readFilesAsAttachments(fileList) {
+      const files = Array.from(fileList || []);
+      const maxSizeBytes = 2 * 1024 * 1024;
+      const validFiles = files.filter(f => {
+        if (f.size > maxSizeBytes) {
+          alert(`O arquivo "${f.name}" passa de 2 MB e não foi anexado.`);
+          return false;
         }
-      } catch (err) {
-        container.innerHTML = `
-          <div class="p-3 rounded-2xl app-subtle text-xs space-y-2">
-            <p class="text-muted">Acesse diretamente as últimas notícias e editais no portal oficial:</p>
-            <a href="https://www.cefetmg.br/noticias/" target="_blank" class="inline-flex items-center gap-1 font-bold text-brand hover:underline">
-              Abrir Portal de Notícias CEFET-MG <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-            </a>
+        return true;
+      });
+
+      return Promise.all(
+        validFiles.map(file => new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve({
+            name: file.name,
+            size: file.size,
+            type: file.type || 'application/octet-stream',
+            dataUrl: reader.result
+          });
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        }))
+      );
+    }
+
+    function formatFileSize(bytes) {
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+    }
+
+    async function saveClassNews(e) {
+      e.preventDefault();
+      if (!isAdminLoggedIn) return;
+
+      const title = document.getElementById('class-news-title').value.trim();
+      const body = document.getElementById('class-news-body').value.trim();
+      const fileInput = document.getElementById('class-news-files');
+      if (!title || !body) return;
+
+      const attachments = await readFilesAsAttachments(fileInput.files);
+      const nowStr = new Date().toLocaleDateString('pt-BR');
+
+      classNews.unshift({
+        id: Date.now(),
+        title,
+        body,
+        date: nowStr,
+        attachments
+      });
+
+      saveData();
+      renderClassNews();
+      e.target.reset();
+      closeClassNewsModal();
+    }
+
+    function deleteClassNews(id) {
+      if (!isAdminLoggedIn) return;
+      classNews = classNews.filter(n => n.id !== id);
+      saveData();
+      renderClassNews();
+    }
+
+    function renderClassNews() {
+      const container = document.getElementById('class-news-container');
+      const postBtn = document.getElementById('btn-new-class-news');
+      const adminLabel = document.getElementById('admin-label');
+      const adminIcon = document.getElementById('admin-icon');
+      const subtitle = document.getElementById('class-news-subtitle');
+
+      if (isAdminLoggedIn) {
+        postBtn.classList.remove('hidden');
+        adminLabel.textContent = 'Sair Admin';
+        adminIcon.setAttribute('data-lucide', 'shield-check');
+        adminIcon.className = 'w-3.5 h-3.5 text-emerald-500';
+        subtitle.textContent = 'Modo Admin ativo • Você pode publicar e anexar arquivos';
+      } else {
+        postBtn.classList.add('hidden');
+        adminLabel.textContent = 'Admin';
+        adminIcon.setAttribute('data-lucide', 'shield');
+        adminIcon.className = 'w-3.5 h-3.5 text-muted';
+        subtitle.textContent = 'Avisos e arquivos enviados pelos Admins';
+      }
+
+      container.innerHTML = '';
+
+      if (classNews.length === 0) {
+        container.innerHTML = '<p class="text-xs text-muted text-center py-6">Nenhuma notícia publicada pela turma ainda.</p>';
+        lucide.createIcons();
+        return;
+      }
+
+      classNews.forEach(item => {
+        const attachmentsHtml = (item.attachments && item.attachments.length > 0)
+          ? `
+            <div class="mt-2.5 space-y-1.5">
+              ${item.attachments.map(file => `
+                <a href="${file.dataUrl}" download="${file.name}" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl app-card hover-brand-border text-[11px] font-semibold transition-colors">
+                  <span class="flex items-center gap-1.5 truncate">
+                    <i data-lucide="paperclip" class="w-3.5 h-3.5 text-brand shrink-0"></i>
+                    <span class="truncate">${file.name}</span>
+                  </span>
+                  <span class="text-[10px] text-muted shrink-0">${formatFileSize(file.size || 0)}</span>
+                </a>
+              `).join('')}
+            </div>
+          `
+          : '';
+
+        container.innerHTML += `
+          <div class="p-3.5 rounded-2xl app-subtle border app-border">
+            <div class="flex items-center justify-between gap-2 text-[10px] font-bold text-brand mb-1">
+              <span>ADMIN • TURMA</span>
+              <div class="flex items-center gap-2">
+                <span class="text-muted">${item.date}</span>
+                ${isAdminLoggedIn ? `
+                  <button onclick="deleteClassNews(${item.id})" class="text-muted hover:text-red-500" title="Excluir notícia">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+            <p class="text-xs font-bold leading-snug">${item.title}</p>
+            <p class="text-[11px] text-muted mt-1 leading-relaxed whitespace-pre-line">${item.body}</p>
+            ${attachmentsHtml}
           </div>
         `;
-        lucide.createIcons();
-      }
+      });
+
+      lucide.createIcons();
     }
 
     // ==================== OLIMPÍADAS & CONCURSOS ====================
@@ -1104,7 +1465,7 @@
     renderBoletim();
     renderTodos();
     renderOlimpiadas();
-    fetchCefetNews();
+    renderClassNews();
     lucide.createIcons();
   </script>
 </body>
